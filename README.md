@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+# 🎓 교육대학원생을 위한 웹 앱개발 입문 (Learning Hub)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+이 프로젝트는 프로그래밍과 웹 개발을 처음 접하는 **교육대학원생(초보 개발자)**들을 위해 설계된 인터랙티브 웹 앱 개발 학습 플랫폼입니다. 
+백엔드 없이 React + TypeScript + Vite 기반 프론트엔드로 구동되며, 모바일부터 PC까지 최상의 시각적 피드백을 제공하는 현대적인 교육용 파스텔 UI로 제작되었습니다.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🌟 주요 기능
+1.  **개념 탐구 카드 (Concept Cards)**: 웹 앱, React, TypeScript, GitHub, Vercel의 핵심 작동 원리를 **교실 현장의 직관적인 비유**를 통해 학습합니다.
+2.  **단계별 실전 로드맵 (Dev Roadmap)**: 프로젝트 생성부터 실제 인터넷 상에 주소를 올리기까지의 6단계 실전 명령어와 샘플 소스 코드를 터치 한 번으로 복사하여 학습할 수 있습니다.
+3.  **가상 배포 시뮬레이터 (Vercel Simulator)**: 가장 어렵고 낯설어하는 Git Push와 Vercel 자동 빌드/배포 메커니즘을 가상의 터미널 창을 통해 실시간 단계별로 가상 시뮬레이션해 봅니다.
+4.  **나의 학습 체크리스트 (Progress Checklist)**: 브라우저 캐시(`localStorage`)와 동적으로 동기화되는 체크리스트로, 100% 달성 시 축하 이벤트와 종합 학습 이력 추적을 제공합니다.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ 실행 및 빌드 방법
 
-## Expanding the ESLint configuration
+### 1. 로컬 개발 서버 구동 (Local Dev Server)
+프로젝트 코드를 수정하면서 브라우저에서 즉시 결과를 확인하려면 다음 명령어를 사용합니다. (Vite의 초고속 HMR 지원)
+```bash
+# 의존성 패키지 설치 (최초 1회)
+npm install
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# 로컬 개발 서버 켜기
+npm run dev
+```
+*   명령어 실행 후 브라우저 주소창에 `http://localhost:5173`을 입력하여 접속합니다.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 2. 프로덕션 빌드 (Production Build)
+실제 Vercel과 같은 웹 서버에 배포하기 위해 코드를 압축하고 최적화하여 정적 파일로 출력합니다.
+```bash
+npm run build
+```
+*   빌드가 완료되면 프로젝트 내부에 `dist/` 폴더가 생성되며, 배포 시 이 폴더 내부의 HTML/JS/CSS 파일들이 서버에 전송됩니다.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 GitHub → Vercel 자동 배포(CI/CD) 라이프사이클
+
+초보자가 꼭 마스터해야 하는 현대적 클라우드 배포 흐름은 아래와 같이 유기적으로 연결되어 동작합니다.
+
+```mermaid
+graph TD
+    A[1. 로컬 컴퓨터에서 코드 수정 및 완성] -->|git commit| B(2. 로컬 Git 저장소에 스냅샷 저장)
+    B -->|git push origin main| C(3. GitHub 클라우드 저장소로 업로드)
+    C -->|Webhook 실시간 감지| D{4. Vercel 클라우드 서버}
+    D -->|자동 빌드 수행| E[5. npm run build 검사 및 컴파일]
+    E -->|성공 시 Edge 배포| F[6. 실시간 접속 가능한 퍼블릭 URL 생성]
+    F -->|https://project.vercel.app| G[7. 모바일/PC 전 세계 어디서나 실시간 접속!]
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 📋 상세 배포 4단계 요약
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1.  **코드 기록 (`Git Commit`)**: 
+    로컬 작업 공간에서 작성한 소스 코드(`src/App.tsx` 등)를 하나의 완성된 버전 단위로 모아 컴퓨터 안에 고유한 역사(커밋)로 저장합니다.
+2.  **코드를 온라인에 저장 (`GitHub Push`)**: 
+    컴퓨터가 고장 나거나 유실되는 것에 대비해, 또 다른 개발자와 협업하기 위해 전 세계에서 접근 가능한 원격 백업 클라우드인 GitHub에 코드를 전송(`push`)합니다.
+3.  **Vercel 연동 (`Link Project`)**: 
+    무료 클라우드 호스팅 서비스인 Vercel에 가입한 뒤, 나의 GitHub 저장소를 클릭 한 번으로 가져옵니다.
+4.  **자동화 배포 활성화 (`Continuous Deployment`)**: 
+    한 번 연결해 두면 앞으로 코드를 고쳐 `git push`를 할 때마다 Vercel이 실시간으로 감지하여 단 10초 만에 새로운 빌드를 올리고 인터넷 주소를 무상으로 최신화해 줍니다.
